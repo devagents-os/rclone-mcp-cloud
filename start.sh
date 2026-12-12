@@ -7,4 +7,6 @@ if [ -n "$RCLONE_CONF_B64" ]; then
   chmod 600 /root/.config/rclone/rclone.conf
 fi
 
-exec rclone-mcp http --host 0.0.0.0 --port "${PORT:-10000}"
+env -u RCLONE_MCP_TOKEN rclone-mcp http --host 127.0.0.1 --port 3000 &
+sleep 2
+exec node /proxy.js
